@@ -1,0 +1,30 @@
+/* The invite page for people without the app. Design: InviteWeb*.dc.html on the Evenly canvas. */
+*{box-sizing:border-box}
+body{margin:0;background:#F6F7F2;color:#16201A;font:500 14px/20px 'Plus Jakarta Sans',system-ui,sans-serif}
+main{max-width:430px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px}
+h1,h2,p,ol{margin:0}
+.brand{display:flex;align-items:center;justify-content:center;gap:8px;height:32px;font-size:20px;font-weight:800;letter-spacing:-.5px}
+.brand img{width:28px;height:28px}
+.group{background:#CDEBB4;border-radius:24px;padding:18px;display:flex;align-items:center;gap:14px}
+.group>div:last-child{flex:1;min-width:0}
+.by{font-size:13px;font-weight:700;color:#1F5C2E}
+.group h1{margin-top:2px;font-size:25px;line-height:30px;font-weight:800;letter-spacing:-.5px;overflow-wrap:anywhere}
+.tile{flex:none;width:44px;height:44px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:#CDEBB4}
+.tile.sun{background:#FFEBB3}.tile.big{width:60px;height:60px;border-radius:20px;background:#F6F7F2}
+.tile img{width:70%;height:70%}
+.card{background:#fff;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.card h2{font-size:15px;line-height:19px;font-weight:700}.card h2.large{font-size:18px;line-height:23px;font-weight:800}
+.row{display:flex;gap:12px;align-items:center}.row b{display:block;font-size:15px;font-weight:700}.row span{font-size:13px}
+.soft,.row span{color:#5B6660}
+ol{list-style:none;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:n}
+li{display:flex;gap:10px;counter-increment:n}
+li::before{content:counter(n);flex:none;width:22px;height:22px;border-radius:11px;background:#CDEBB4;color:#1F5C2E;font-size:12px;line-height:22px;font-weight:800;text-align:center}
+.end{margin-top:auto;display:flex;flex-direction:column;gap:6px;text-align:center}
+.button{width:100%;min-height:56px;padding:8px 16px;border:0;border-radius:18px;background:#16201A;color:#fff;font:800 16px/20px 'Plus Jakarta Sans',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.link{min-height:44px;border:0;background:none;color:#1F5C2E;font:700 14px/20px 'Plus Jakarta Sans',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.small{font-size:12px;line-height:16px;color:#5B6660}.small a{color:#1F5C2E;font-weight:700}
+.note{font-weight:700;color:#1F5C2E}
+.middle{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.middle img{width:96px;height:96px}.middle h1{margin-top:8px;font-size:24px;line-height:30px;font-weight:800;letter-spacing:-.5px}
+.middle p{max-width:290px;font-size:15px;line-height:22px;color:#5B6660}
+a:focus-visible,button:focus-visible{outline:3px solid #1F5C2E;outline-offset:2px}
