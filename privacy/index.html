@@ -4,7 +4,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"></head>
 <body><main>
 <h1>Privacy policy</h1>
-<p class="soft">Flat 405 · Last changed 24 December 2026</p>
+<p class="soft">Flat 405 · Last changed 26 December 2026</p>
 
 <p>Flat 405 is a private Android app for sharing costs in a flat and on trips. It is made by Sai Srikar for his
 flatmates and the people they invite. This page says what the app keeps, why, and how to have it removed.</p>
@@ -16,6 +16,7 @@ flatmates and the people they invite. This page says what the app keeps, why, an
 <ul>
 <li><b>From your Google account:</b> your name, email address and Google account id, when you sign in with Google. Nothing else from Google, and never your password.</li>
 <li><b>What you and your group add:</b> groups you join, room shares, expenses (name, amount, date, category, who paid, who shares), payments between members, whose month it is to pay bills, bills and whether they are paid, and the shared grocery list.</li>
+<li><b>Names of people who don't use the app, only if someone types one in:</b> in a group, or for a friend they keep track with outside any group. The app keeps the name and the expenses and payments added for it. In a group, its members see them. For a friend without a group, only the person who added them sees them, and that friend too if they join with the link they were sent. Removing a friend takes them off your list; the name and what you two added stay stored. When someone deletes their account, a friend without a group who never joined is deleted with it. If your name was added this way and you want it removed, email the contact above.</li>
 <li><b>A Splitwise file</b>, only if someone brings a group in from one. The file can hold the names and expenses of other people in that group, including people who don't use this app. The app keeps their names, each expense in rupees (name, amount, date, category, who paid, who shares) and each payment, and shows them to the group like anything else added there. It also keeps who brought the group in, when, and a code made from the file, so the same file isn't brought in twice by mistake. The file itself is read on the phone and is never uploaded or kept. If your name came in this way and you want it removed, email the contact above; the expenses stay with the group without your name.</li>
 <li><b>Items on a bill</b>, only if someone splits an expense item by item. The app keeps each item's name, its price and who had it, and shows them to the group. A guest in a trip sees only their own items.</li>
 <li><b>Receipt photos</b>, only if someone adds one to an expense. Everyone who can see the expense can see its photo. A photo can be changed in the app but not removed, and it stays stored if the expense is deleted.</li>
@@ -25,6 +26,7 @@ flatmates and the people they invite. This page says what the app keeps, why, an
 <li><b>Your spending page:</b> which groups you choose to count. Only you can see this in the app.</li>
 <li><b>Your choice of UPI app</b> (for example Google Pay), so the app can show a button that opens it.</li>
 <li><b>Your UPI ID, only if you add one.</b> It lets people who owe you open their UPI app with the right person and amount. You can remove it at any time in Settings, and it is deleted with your account. The app never sees, sends or holds money or bank details.</li>
+<li><b>When you notify a friend:</b> someone in your group can send you a notification asking you to settle up, if you owe them. It shows their first name and the group's name, never the amount. The app keeps who notified whom, in which group and when for about 3 days, only so that nobody is notified too often, and then deletes it. It isn't shown to anyone and isn't in the nightly copies. You can turn this off in Settings, Friends can notify me. The app keeps that choice, and a friend only sees that notifications aren't reaching you. If you send a message instead, it goes from your own app, and Evenly doesn't keep it.</li>
 <li><b>Usage counts:</b> how often screens and actions are used, such as "an expense was added". These carry a random number made on your phone, never your account, and never amounts, names, emails or anything you type.</li>
 </ul>
 
@@ -40,14 +42,14 @@ flatmates and the people they invite. This page says what the app keeps, why, an
 
 <h2>Where it is kept</h2>
 <p>On Supabase servers in Mumbai, India.</p>
-<p><b>Nightly Google Sheets copies.</b> Each night the app copies every group's expenses, payments and balances to a Google Sheet in Sai Srikar's Google Drive, so no history is lost. Only that group's current members can open it, view-only, with their Google sign-in email. Anyone who leaves a group loses access the next night. A full copy of all data, including sign-in emails, is also made for restoring if something goes wrong; only Sai Srikar can open it, and each copy is kept for 30 days. UPI IDs and sign-ins to other apps are never copied.</p>
-<p> The app keeps your sign-in in your phone's secure storage. Notifications, when they
-arrive in a later version, are sent through Expo and Google Firebase and contain only the reminder text.</p>
+<p><b>Nightly Google Sheets copies.</b> Each night the app copies every group's expenses, payments and balances to a Google Sheet in Sai Srikar's Google Drive, so no history is lost. Only that group's current members can open it, view-only, with their Google sign-in email. What two friends keep without a group gets no Google Sheet; it is only in the full copy. Anyone who leaves a group loses access the next night. A full copy of all data, including sign-in emails, is also made for restoring if something goes wrong; only Sai Srikar can open it, and each copy is kept for 30 days. UPI IDs and sign-ins to other apps are never copied.</p>
+<p> The app keeps your sign-in in your phone's secure storage.</p>
+<p><b>Notifications</b>, if you allow them, are sent through Expo and Google Firebase. For this the app keeps a code for your phone, which is deleted when you sign out or delete your account. A bill reminder shows the bill's name, amount and due date. A friend's notification shows their first name and the group's name.</p>
 
-<h2>How long, and how to remove it</h2>
-<p>Data stays while your group uses the app. To have your account and everything only you added deleted, email the contact
-above; it is done within 30 days. Shared expenses stay with the group with your name removed, so the others' balances stay
-correct. Usage counts are deleted after 12 months.</p>
+<h2 id="delete">How long, and how to remove it</h2>
+<p>Data stays while your group uses the app. To delete your Evenly account, open Settings, Delete account. Settle up in every group first: while you owe someone or someone owes you, the account can't be deleted. Your surname, email address, Google account id, UPI ID, notifications and choices are deleted at once. Expenses, payments, notes, comments and receipt photos you shared stay with the group under your first name, so the others' balances stay correct. A group nobody else is in is deleted with everything in it. The nightly full copies are deleted after 30 days.</p>
+<p>No longer have the app? Email the contact above from the address you signed in with and ask for your account to be deleted. It is done within 30 days, and settling up first applies here too.</p>
+<p>Usage counts are deleted after 12 months.</p>
 
 <h2>Children</h2>
 <p>The app is not meant for children under 13.</p>
