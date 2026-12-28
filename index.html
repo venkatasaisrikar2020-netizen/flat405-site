@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- The page around the website version of the app. scripts/webExport.mjs fills in the folder and the name. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- maximum-scale stops an iPhone from zooming in on every text field. Pinching still works there. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <title>Evenly</title>
+    <meta name="description" content="Add what you paid. Evenly splits it and keeps track of who owes whom." />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#F4F5F2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111213" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Evenly" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <style>
+      html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+      html { background: #F4F5F2; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+      @media (prefers-color-scheme: dark) { html { background: #111213; } }
+      /* As tall as what can be seen: it ends where the keyboard starts. */
+      #root { position: fixed; top: 0; left: 0; right: 0; height: var(--tall, 100dvh); display: flex; }
+      /* Fields have their own border. */
+      input, textarea { outline: none; }
+      /* Holding a button is for Evenly's own "hold to", not for selecting text. */
+      [role='button'], [role='tab'], [role='radio'], [role='checkbox'], [role='switch'] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    </style>
+    <script>
+      // Before the app starts.
+      (function () {
+        var hash = location.hash.slice(1);
+        // An invite, or Google's answer: handed to the app (src/data/browser.ts) and taken out of the address at once.
+        if (/(^|&)(t|id_token|error)=/.test(hash)) { window.evenlyLanding = hash; history.replaceState(null, '', '/'); }
+        // An invite tapped while this page is already open.
+        addEventListener('hashchange', function () { if (/^#t=/.test(location.hash)) location.reload(); });
+        // iPhones slide the page up for the keyboard instead of making it shorter.
+        var v = window.visualViewport;
+        function fit() { document.documentElement.style.setProperty('--tall', Math.round(v.height * v.scale) + 'px'); if (v.scale === 1 && (v.offsetTop || scrollY)) scrollTo(0, 0); }
+        if (v) { v.addEventListener('resize', fit); v.addEventListener('scroll', fit); fit(); }
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>Please turn on JavaScript to use Evenly.</noscript>
+    <div id="root"></div>
+  <script src="/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/_expo/static/js/web/__common-673f4f8aee53ad5256b3c4a25e9a070d.js" defer></script><script src="/_expo/static/js/web/entry-5eb6895808c73b101a671eb59d579ce5.js" defer></script>
+</body>
+</html>
