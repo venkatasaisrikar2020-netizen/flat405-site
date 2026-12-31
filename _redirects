@@ -1,11 +1,14 @@
 /i/:token https://coggsmoodejlnyyazgrn.supabase.co/functions/v1/invite?t=:token 302
 /activity /shell 200
 /add-friend /shell 200
+/allow /shell 200
+/apps /shell 200
 /balances /shell 200
 /bills /shell 200
 /bring /shell 200
 /brought /shell 200
 /changes /shell 200
+/connect /shell 200
 /expense/new /shell 200
 /grocery /shell 200
 /groups /shell 200

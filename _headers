@@ -2,3 +2,6 @@
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
+/.well-known/*
+  Content-Type: application/json
+  Access-Control-Allow-Origin: *

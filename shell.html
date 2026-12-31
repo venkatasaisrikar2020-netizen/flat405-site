@@ -41,10 +41,10 @@
       // Before the app starts.
       (function () {
         var hash = location.hash.slice(1);
-        // An invite, or Google's answer: handed to the app (src/data/browser.ts) and taken out of the address at once.
-        if (/(^|&)(t|id_token|error)=/.test(hash)) { window.evenlyLanding = hash; history.replaceState(null, '', '/'); }
-        // An invite tapped while this page is already open.
-        addEventListener('hashchange', function () { if (/^#t=/.test(location.hash)) location.reload(); });
+        // An invite, an AI app that wants to connect, or Google's answer: handed to the app (src/data/browser.ts) and taken out of the address at once.
+        if (/(^|&)(t|connect|id_token|error)=/.test(hash)) { window.evenlyLanding = hash; history.replaceState(null, '', '/'); }
+        // The first two, while this page is already open.
+        addEventListener('hashchange', function () { if (/^#(t|connect)=/.test(location.hash)) location.reload(); });
         // iPhones slide the page up for the keyboard instead of making it shorter.
         var v = window.visualViewport;
         function fit() { document.documentElement.style.setProperty('--tall', Math.round(v.height * v.scale) + 'px'); if (v.scale === 1 && (v.offsetTop || scrollY)) scrollTo(0, 0); }
@@ -55,6 +55,6 @@
   <body>
     <noscript>Please turn on JavaScript to use Evenly.</noscript>
     <div id="root"></div>
-  <script src="/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/_expo/static/js/web/__common-2a5f293d7612afac6cb953778866e128.js" defer></script><script src="/_expo/static/js/web/entry-4d32a75b34c76034c04a3ce9d3fd8527.js" defer></script>
+  <script src="/_expo/static/js/web/__expo-metro-runtime-a75cbb0a3bb0b930e7b6db73a09a7b53.js" defer></script><script src="/_expo/static/js/web/__common-984ea53b1003a464f9a346e3b48f6954.js" defer></script><script src="/_expo/static/js/web/entry-ac447d23f29f10808beab261fc0e5076.js" defer></script>
 </body>
 </html>
