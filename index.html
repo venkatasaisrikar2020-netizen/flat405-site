@@ -5,12 +5,7 @@
     <meta charset="utf-8" />
     <!-- maximum-scale stops an iPhone from zooming in on every text field. Pinching still works there. -->
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-    <title>Evenly</title>
-    <meta name="description" content="Add what you paid. Evenly splits it and keeps track of who owes whom." />
-    <meta name="robots" content="noindex" />
-    <meta property="og:title" content="Evenly" />
-    <meta property="og:description" content="Add what you paid. Evenly splits it and keeps track of who owes whom." />
-    <meta property="og:image" content="https://joinevenly.pages.dev/icon-512.png" />
+    <title>Evenly: split expenses with friends, on trips and at home</title>
     <meta name="referrer" content="no-referrer" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="theme-color" content="#F4F5F2" media="(prefers-color-scheme: light)" />
@@ -21,13 +16,19 @@
     <link rel="icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
     <style>
-      html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+      html.app, .app body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
       html { background: #F4F5F2; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
       @media (prefers-color-scheme: dark) { html { background: #111213; } }
       /* As tall as what can be seen: it ends where the keyboard starts. */
-      #root { position: fixed; top: 0; left: 0; right: 0; height: var(--tall, 100dvh); display: flex; }
+      .app #root { position: fixed; top: 0; left: 0; right: 0; height: var(--tall, 100dvh); display: flex; }
       /* Fields have their own border. */
       input, textarea { outline: none; }
+      /* A laptop: where the keyboard is shows as an ink ring, and the bars at the side are thin. */
+      @media (min-width: 900px) {
+        [tabindex]:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+        input:focus-visible, textarea:focus-visible { outline: 2px solid currentColor; outline-offset: 0; }
+        * { scrollbar-width: thin; scrollbar-color: rgba(125, 130, 132, .45) transparent; }
+      }
       /* Holding a button is for Evenly's own "hold to", not for selecting text. */
       [role='button'], [role='tab'], [role='radio'], [role='checkbox'], [role='switch'] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     </style>
@@ -45,10 +46,40 @@
         if (v) { v.addEventListener('resize', fit); v.addEventListener('scroll', fit); fit(); }
       })();
     </script>
-  </head>
+  <style>.app #front{display:none}</style>
+<meta name="description" content="Split trips, rent, bills and dinners. Add what you paid, see who owes whom and settle in few payments. Free, on your phone and laptop.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://joinevenly.pages.dev/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Evenly"><meta property="og:url" content="https://joinevenly.pages.dev/"><meta property="og:title" content="Evenly: split expenses with friends, on trips and at home"><meta property="og:description" content="Split trips, rent, bills and dinners. Add what you paid, see who owes whom and settle in few payments. Free, on your phone and laptop.">
+<meta property="og:image" content="https://joinevenly.pages.dev/pages/og-front.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link id="look" rel="stylesheet" href="/pages/public.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Evenly","url":"https://joinevenly.pages.dev/","description":"Split expenses with friends, on trips and at home.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+<script>
+      (function () {
+        var q = location.search, app = !!(window.evenlyLanding || window.evenlyLikePhone || navigator.standalone || matchMedia('(display-mode: standalone)').matches);
+        try { for (var i = 0; i < localStorage.length; i++) if (/^sb-.+-auth-token$/.test(localStorage.key(i))) app = true; } catch (e) {}
+        // The buttons of the public pages: /?google goes to Google right away, /?signin shows the sign-in page.
+        var ask = /^\?(google|signin)\b/.exec(q); if (ask) { window.evenlyAsk = ask[1]; app = true; }
+        // Just signed out: never the app again, whatever is still kept here.
+        if (/^\?out\b/.test(q)) app = false;
+        if (q && !window.evenlyLikePhone) history.replaceState(null, '', location.pathname + location.hash);
+        if (app) { document.documentElement.className = 'app'; document.getElementById('look').remove(); }
+      })();
+    </script>
+</head>
   <body>
-    <noscript>Please turn on JavaScript to use Evenly.</noscript>
-    <div id="root"></div>
-  <script src="/_expo/static/js/web/__expo-metro-runtime-a75cbb0a3bb0b930e7b6db73a09a7b53.js" defer></script><script src="/_expo/static/js/web/__common-0f5cce0131dcc6d4b33258f960e8731c.js" defer></script><script src="/_expo/static/js/web/entry-3b17df4f91440c54eea599b9ce7fba0f.js" defer></script>
+    
+    <div id="front"><div class="in"><header class="hd"><a class="home" href="/"><picture><source srcset="/pages/logo-dark.webp" media="(prefers-color-scheme:dark)"><img class="logo" src="/pages/logo.webp" alt="Evenly" height="36"></picture></a><nav aria-label="Pages"><a class="nv" href="/trips/">Trips</a><a class="nv" href="/flats/">Flats</a><a class="nv" href="/rent-calculator/">Rent calculator</a><a class="nv" href="/trip-calculator/">Trip calculator</a><a class="nv" href="/questions/">Questions</a></nav><a class="nv si" href="/?signin" rel="nofollow">Sign in</a></header>
+<main><div class="hero"><div class="say"><h1>Split anything, evenly</h1><p class="lead">Trips, flats, friends. Add what you paid and see who owes whom.</p><a class="bt" href="/?google" rel="nofollow"><i><svg aria-hidden="true" width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z"/></svg></i>Continue with Google</a><p class="soft sm">Free. Same groups on your phone and laptop.<br>By continuing, you agree to our <a href="/terms/">terms</a> and <a href="/privacy/">privacy policy</a>.</p></div><div class="shot"><picture><source srcset="/pages/shot-trip-dark.webp" media="(prefers-color-scheme:dark)"><img src="/pages/shot-trip.webp" alt="A Goa trip of twelve friends in Evenly: every expense, and who was in it" width="1280" height="800"></picture></div></div><section class="sec"><h2>For the way you share</h2><div class="g4"><div class="cd"><img alt="" src="/pages/beach.webp" width="56" height="56"><h3>Trips</h3><p>One group for the whole trip. Settle once, at the end.</p><a class="more" href="/trips/">Evenly for trips ›</a></div><div class="cd"><img alt="" src="/pages/house.webp" width="56" height="56"><h3>Flats</h3><p>Rent, bills and groceries, and whose turn it is to pay.</p><a class="more" href="/flats/">Evenly for flats ›</a></div><div class="cd"><img alt="" src="/pages/coin.webp" width="56" height="56"><h3>Friends</h3><p>One dinner or a cab. Split it with one friend, no group needed.</p></div><div class="cd"><img alt="" src="/pages/sofa.webp" width="56" height="56"><h3>Couples</h3><p>Half and half, or any split you agree on. Evenly remembers it.</p></div></div></section><section class="sec"><h2>How it works</h2><div class="g3"><div class="cd"><div class="st">1</div><h3>Send one link</h3><p>Friends open it, sign in and they’re in your group.</p></div><div class="cd"><div class="st">2</div><h3>Add what you paid</h3><p>Split it equally, by amount, by share or item by item.</p></div><div class="cd"><div class="st">3</div><h3>Settle in few payments</h3><p>Evenly works out who pays whom. Pay in any UPI app.</p></div></div></section><section class="sec"><div class="two"><div class="say"><h2>You can check every amount</h2><p class="soft">Open any balance to see the expenses it’s made of. No more “why do I owe that?”</p></div><div class="shot"><picture><source srcset="/pages/shot-why-dark.webp" media="(prefers-color-scheme:dark)"><img src="/pages/shot-why.webp" alt="One balance in Evenly, with the expenses it is made of" width="1280" height="800" loading="lazy"></picture></div></div></section><section class="sec"><h2>Free calculators, no sign-in</h2><div class="g2"><div class="cd"><img alt="" src="/pages/house.webp" width="56" height="56"><h3>Rent calculator</h3><p>Split the rent by room size.</p><a class="more" href="/rent-calculator/">Open it ›</a></div><div class="cd"><img alt="" src="/pages/suitcase.webp" width="56" height="56"><h3>Trip calculator</h3><p>Type who paid what. See who pays whom.</p><a class="more" href="/trip-calculator/">Open it ›</a></div></div></section><section class="sec"><div class="cd wide"><img alt="" src="/pages/bill.webp" width="64" height="64"><div class="fl"><h3>Coming from Splitwise?</h3><p>Bring a group with its expenses and balances.</p></div><a class="bt q" href="/move-from-splitwise/">See how</a></div></section><section class="sec"><h2>Questions</h2><div class="g2"><div class="cd"><h3>Is Evenly free?</h3><p>Yes. There is no paywall.</p></div><div class="cd"><h3>Does it work on iPhone?</h3><p>Yes, in Safari. Open this address and add it to your Home Screen. On Android there’s an app.</p></div><div class="cd"><h3>Does Evenly hold my money?</h3><p>No. It adds up who owes whom. You pay in your own UPI app, in cash or by bank transfer, then record it.</p></div><div class="cd"><h3>Who can see my expenses?</h3><p>Only the people you share them with. We don’t read them.</p></div></div><a class="more" href="/questions/">All questions ›</a></section></main>
+<footer class="ft"><div><picture><source srcset="/pages/logo-dark.webp" media="(prefers-color-scheme:dark)"><img class="logo" src="/pages/logo.webp" alt="Evenly" height="32"></picture><span class="soft">Split expenses with friends,<br>on trips and at home.</span></div><div><h3>Evenly for</h3><a href="/trips/">Trips</a><a href="/flats/">Flats</a><a href="/move-from-splitwise/">Moving from Splitwise</a></div><div><h3>Free tools</h3><a href="/rent-calculator/">Rent calculator</a><a href="/trip-calculator/">Trip calculator</a></div><div><h3>Help</h3><a href="/questions/">Questions</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a></div></footer></div></div>
+<div id="root"></div>
+<script>
+      (function () {
+        if (document.documentElement.className !== 'app') return;
+        document.getElementById('front').remove();
+        ["/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js","/_expo/static/js/web/__common-2a5f293d7612afac6cb953778866e128.js","/_expo/static/js/web/entry-4d32a75b34c76034c04a3ce9d3fd8527.js"].forEach(function (src) { var s = document.createElement('script'); s.src = src; s.async = false; document.body.appendChild(s); });
+      })();
+    </script>
+  
 </body>
 </html>
