@@ -21,6 +21,8 @@
       @media (prefers-color-scheme: dark) { html { background: #111213; } }
       /* As tall as what can be seen: it ends where the keyboard starts. */
       .app #root { position: fixed; top: 0; left: 0; right: 0; height: var(--tall, 100dvh); display: flex; }
+      /* Above 1 only in an Android browser that shows the "desktop site" on a phone, see fit() below. */
+      html.app { zoom: var(--near, 1); }
       /* Fields have their own border. */
       input, textarea { outline: none; }
       /* A laptop: where the keyboard is shows as an ink ring, and the bars at the side are thin. */
@@ -41,9 +43,15 @@
         // The first two, while this page is already open.
         addEventListener('hashchange', function () { if (/^#(t|connect)=/.test(location.hash)) location.reload(); });
         // iPhones slide the page up for the keyboard instead of making it shorter.
-        var v = window.visualViewport;
-        function fit() { document.documentElement.style.setProperty('--tall', Math.round(v.height * v.scale) + 'px'); if (v.scale === 1 && (v.offsetTop || scrollY)) scrollTo(0, 0); }
-        if (v) { v.addEventListener('resize', fit); v.addEventListener('scroll', fit); fit(); }
+        var v = window.visualViewport, near = 1, android = navigator.maxTouchPoints > 0 && /Android|Linux/.test(navigator.userAgent);
+        // "Desktop site" on a phone, which Android browsers can also switch on by themselves: the viewport line above is ignored, the page is 980 wide and shrunk to fit,
+        // so Evenly was tiny and ended halfway down. Made larger by as much as the browser shrinks it, it is the phone's page again.
+        function grow() {
+          var n = android ? innerWidth / Math.min(v.width * v.scale, screen.width) : 1; n = n > 1.05 ? Math.round(n * 1000) / 1000 : 1; if (n === near) return;
+          near = window.evenlyNear = n; document.documentElement.style.setProperty('--near', n); v.dispatchEvent(new Event('resize'));
+        }
+        function fit() { grow(); document.documentElement.style.setProperty('--tall', Math.round(v.height * v.scale) + 'px'); if (v.scale === 1 && (v.offsetTop || scrollY)) scrollTo(0, 0); }
+        if (v) { v.addEventListener('resize', fit); v.addEventListener('scroll', fit); addEventListener('load', fit); fit(); }
       })();
     </script>
   <style>.app #front{display:none}</style>
@@ -77,7 +85,7 @@
       (function () {
         if (document.documentElement.className !== 'app') return;
         document.getElementById('front').remove();
-        ["/_expo/static/js/web/__expo-metro-runtime-a75cbb0a3bb0b930e7b6db73a09a7b53.js","/_expo/static/js/web/__common-9f021126c45ad075c683b3458c9490df.js","/_expo/static/js/web/entry-ac447d23f29f10808beab261fc0e5076.js"].forEach(function (src) { var s = document.createElement('script'); s.src = src; s.async = false; document.body.appendChild(s); });
+        ["/_expo/static/js/web/__expo-metro-runtime-a75cbb0a3bb0b930e7b6db73a09a7b53.js","/_expo/static/js/web/__common-d6e35dc36991ab4e0f87c8f65aaf1f04.js","/_expo/static/js/web/entry-0030b2df57032a7b99e0e225be703319.js"].forEach(function (src) { var s = document.createElement('script'); s.src = src; s.async = false; document.body.appendChild(s); });
       })();
     </script>
   
